@@ -1,0 +1,119 @@
+.crop-modal {
+  margin: auto;
+  background: var(--background);
+  border-radius: var(--radius-md);
+  border: none;
+  color: var(--text);
+}
+
+.cropper-container {
+  display: flex;
+  flex-direction: column;
+  /* gap: 1rem; */
+  /* HAD TO ADD THIS FONT SIZE. THE DEFAULT IS 0 (zero) FOR SOME REASON */
+  font-size: 1rem;
+  /* padding: 1rem; */
+  min-height: 25rem;
+  width: 50rem;
+  max-width: 95vw;
+  max-height: 90vh;
+}
+
+.cropper-container .cropper-header {
+  font-size: 1.2rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+  background: none;
+  border-bottom: solid 1px var(--border);
+}
+
+.cropper-container .cropper-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  height: 2rem;
+  width: 2rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.cropper-container .cropper-header button:hover {
+  /* color: var(--accent); */
+  background: var(--accent);
+  color: black;
+}
+
+.crop-modal::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.crop-modal .image-container {
+  width: 100%;
+  height: calc(100% - 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--card);
+  flex-grow: 1;
+  min-height: 10rem;
+}
+
+.crop-modal .crop-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  margin-top: auto;
+  width: 100%;
+  padding: 1rem;
+}
+
+.crop-modal .crop-buttons button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  flex: 1;
+  outline: none;
+  /* font-weight: 500; */
+}
+
+.crop-modal .crop-buttons .cancel-btn {
+  border: solid 1px var(--border);
+  background: none;
+  color: var(--text);
+}
+
+.crop-modal .crop-buttons .cancel-btn:hover {
+  background: var(--accent);
+  color: black;
+}
+
+.crop-modal .crop-buttons .continue-btn {
+  background: var(--primary);
+}
+
+.crop-modal .crop-buttons .continue-btn:hover {
+  filter: brightness(90%);
+}
+
+/* CROPPING GUIDE LINES */
+/* Grid lines inside the crop box */
+.cropper-line {
+  background-color: black !important; /* red grid lines */
+}
+
+.cropper-view-box {
+  outline-color: rgba(46, 204, 64, 0.6) !important; /* blue border */
+}
+
+/* Corner/edge resize handles */
+.cropper-point {
+  background-color: var(--primary) !important; /* blue handles */
+  border-color: var(--primary) !important;
+}

@@ -1,0 +1,171 @@
+body {
+  background: var(--background);
+}
+
+.top-section {
+  padding: 1rem;
+}
+
+.header-container {
+  /* background-color: var(--muted); */
+  /* border: solid 1px var(--border); */
+  display: flex;
+  justify-content: space-between;
+  /* padding: 1.5rem 1rem; */
+  margin: 2rem auto;
+}
+
+.header-container img {
+  height: 1.8rem;
+}
+
+.header-icons {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.header-icons button {
+  background: none;
+  border: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+  color: var(--text);
+}
+
+.header-icons button:hover {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-container i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+
+.search-container .search {
+  background: var(--card);
+  padding: 0.4rem 0.8rem 0.4rem 2.5rem;
+  color: var(--muted-foreground);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-container .empty-state {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 0 1rem;
+}
+
+.list-container .empty-state h3 {
+  font-weight: 500;
+  color: var(--text);
+  /* Responsive font size: allow scaling with viewport but cap at the
+     current intended max (2rem). */
+  /* font-size: clamp(1rem, 4vw, 1.2rem); */
+  margin-bottom: 0.5rem;
+}
+
+.list-container .empty-state p {
+  color: var(--muted-foreground);
+  /* Keep the paragraph responsive but cap at the current size (0.9rem). */
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+}
+
+.list-container:has(.conversation-box) .empty-state {
+  display: none;
+}
+
+.list-container .conversation-box {
+  background: none;
+  display: flex;
+  border-top: solid 1px var(--border);
+  padding: 1rem 0.8rem;
+  width: 100%;
+  gap: 1rem;
+}
+
+.list-container .conversation-box:hover {
+  background: var(--card-gray);
+}
+
+/* REFINE IMAGE SIZING AND CSS */
+.list-container .conversation-box .avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  height: 2.8rem;
+  width: 2.8rem;
+  background: var(--gray-bg);
+  flex: 0 0 2.8rem;
+  flex-shrink: 0;
+}
+
+/* THE TEXT POSITIONS NOT AS GOOD */
+.avatar img {
+  display: grid;
+  font-size: 1.5rem;
+  place-items: center;
+}
+
+.list-container .conversation-box .avatar img {
+  height: 3rem;
+}
+
+.list-container .conversation-box .conversation-details {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.conversation-box .row-a,
+.conversation-box .row-b {
+  display: flex;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.conversation-box .message-last,
+.conversation-box .message-time {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.conversation-box .message-last {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* border: solid 1px var(--border); */
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 3rem;
+}
+
+.conversation-box .unread-icon {
+  background: var(--primary);
+  border-radius: 50%;
+  height: 1.3rem;
+  color: var(--background);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  font-size: 0.9rem;
+  place-items: center;
+}

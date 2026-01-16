@@ -1,0 +1,31 @@
+body {
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.big404 {
+  font-size: clamp(4rem, 20vw, 14rem);
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 400;
+  color: var(--accent);
+  opacity: 0.2;
+}
+
+.message-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.message-container h1 {
+  font-weight: 400;
+  font-size: clamp(1.2rem, 4.5vw, 3rem);
+}
+
+.message-container p {
+  color: var(--muted-foreground);
+  font-size: clamp(0.9rem, 3.2vw, 1.125rem);
+}

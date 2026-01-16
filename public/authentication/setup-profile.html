@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>전보-Document</title>
+    <link rel="stylesheet" href="../style/global.css" />
+    <link rel="stylesheet" href="../style/setup-profile.css" />
+    <link rel="icon" href="/assets/images/logo_icon.png" />
+
+    <!-- FONTAWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://site-assets.fontawesome.com/releases/v6.6.0/css/all.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://site-assets.fontawesome.com/releases/v6.6.0/css/sharp-regular.css"
+    />
+
+    <!-- Cropper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css"
+    />
+    <!-- <link rel="stylesheet" href="cropper.css" /> -->
+  </head>
+  <body>
+    <div class="login-card card border flex flex-col rounded-xl radius-xl">
+      <div class="card-header">
+        <!-- <img
+          src="/assets/images/logo_icon.png"
+          style="width: 4rem; height: 4rem"
+        /> -->
+        <img src="/assets/images/logo.png" style="height: 2rem" />
+        <h4>Complete Your Profile</h4>
+        <p class="muted-foreground">
+          Set up your username and profile picture to get started
+        </p>
+      </div>
+      <div class="card-content">
+        <form class="profile-form" id="profile-form">
+          <div class="profile-image-container">
+            <label className="relative" for="avatar-file">
+              <div class="avatar">
+                <!-- THE DEFAULT IMG BORDER IS SO ANNOYING LETS REMOVE IT IN BAD WAY WITH INVISBLE ALT TEXT  -->
+                <img id="profile" class="profile" alt="‎ " />
+                <i class="fa-regular fa-camera"></i>
+              </div>
+              <button class="camera-icon" type="button">
+                <i class="fa-regular fa-arrow-up-from-bracket"></i>
+              </button>
+            </label>
+            <input type="file" accept="image/*" id="avatar-file" />
+            <p>Click to upload profile picture</p>
+          </div>
+
+          <div class="username-container">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              placeholder="Enter your username"
+              minlength="3"
+              maxlength="20"
+              aria-describedby="username-help"
+              required
+            />
+            <p id="username-help">3-20 characters, visible to other users</p>
+          </div>
+          <button class="submit-button" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <dialog class="crop-modal" id="crop-modal">
+      <div class="cropper-container">
+        <div class="cropper-header">
+          <p>Patiently Crop Profile Picture</p>
+          <button>
+            <i class="fa-regular fa-xmark"></i>
+          </button>
+        </div>
+        <div class="image-container">
+          <img id="image" />
+        </div>
+        <div class="crop-buttons">
+          <button class="cancel-btn" id="cancel-btn">Cancel</button>
+          <button class="continue-btn" id="continue-btn">Continue</button>
+        </div>
+      </div>
+    </dialog>
+    <div class="loading-overlay none" id="loader-overlay">
+      <div class="loader"></div>
+    </div>
+
+    <dialog class="error-modal" id="error-modal">
+      <div class="error-container">
+        <p id="error-text">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          Opps, there's a problem. Please check your network or
+          <em>return to previous page </em> and try again.
+        </p>
+        <button class="error-close-btn" id="error-close-btn">Close</button>
+      </div>
+    </dialog>
+
+    <!-- <script src="cropper.js"></script> -->
+  </body>
+</html>
